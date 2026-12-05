@@ -1,0 +1,88 @@
+---
+const img = 'https://images.unsplash.com/photo-1414235077428-338989a2e8c0';
+const q = '&fit=crop&q=72&auto=format';
+---
+<section class="hero" id="top" aria-label="Vespera">
+  <div class="hero__media" aria-hidden="true">
+    <img
+      src={`${img}?w=1920${q}`}
+      srcset={[640, 960, 1280, 1920, 2560].map((w) => `${img}?w=${w}${q} ${w}w`).join(', ')}
+      sizes="100vw"
+      width="1920"
+      height="1280"
+      alt=""
+      loading="eager"
+      fetchpriority="high"
+      decoding="async"
+    />
+  </div>
+  <div class="hero__shade" aria-hidden="true"></div>
+
+  <div class="container hero__content" data-reveal-stagger>
+    <p class="eyebrow">Mediterranean &amp; Wood-Fired Kitchen</p>
+    <h1 class="display hero__title">
+      Wood-fired cooking, natural wines <em>&amp; late evenings</em> in the West&nbsp;Village
+    </h1>
+    <p class="hero__hours">Tue–Sun from 5pm &nbsp;·&nbsp; Late on weekends &nbsp;·&nbsp; Closed Mondays</p>
+    <div>
+      <a class="btn" href="#menu">
+        Explore Menu
+        <svg width="12" height="14" viewBox="0 0 12 14" fill="none" aria-hidden="true">
+          <path d="M6 0v12M1 7l5 5 5-5" stroke="currentColor" stroke-width="1.2" />
+        </svg>
+      </a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .hero {
+    position: relative;
+    min-height: 100vh;
+    min-height: 100dvh;
+    display: flex;
+    align-items: flex-end;
+    overflow: hidden;
+    isolation: isolate;
+    padding-block: calc(var(--header-h) + 3rem) clamp(3.5rem, 9vh, 7rem);
+  }
+  .hero__media {
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+  }
+  .hero__media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 55%;
+    transform-origin: 55% 50%;
+    animation: kenburns 26s cubic-bezier(0.2, 0.6, 0.2, 1) both;
+    will-change: transform;
+  }
+  @keyframes kenburns {
+    from { transform: scale(1.14); }
+    to { transform: scale(1); }
+  }
+  .hero__shade {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background:
+      linear-gradient(180deg, rgba(18, 17, 16, 0.55) 0%, rgba(18, 17, 16, 0.25) 30%, rgba(18, 17, 16, 0.55) 65%, #121110 100%),
+      linear-gradient(90deg, rgba(18, 17, 16, 0.72) 0%, rgba(18, 17, 16, 0.35) 55%, rgba(18, 17, 16, 0) 85%);
+  }
+  .hero__content { min-width: 0; }
+  .hero__title {
+    max-width: 15ch;
+    margin-bottom: clamp(1.5rem, 3vw, 2.25rem);
+    text-wrap: balance;
+  }
+  .hero__hours {
+    margin: 0 0 clamp(2rem, 4vw, 2.75rem);
+    font-size: 0.8rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--text-dim);
+  }
+</style>

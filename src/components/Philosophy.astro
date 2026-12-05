@@ -1,0 +1,115 @@
+---
+const chef = 'https://images.unsplash.com/photo-1577219491135-ce391730fb2c';
+const q = '&fit=crop&q=72&auto=format';
+---
+<section class="section philosophy" id="kitchen" aria-labelledby="kitchen-title">
+  <div class="container philosophy__grid">
+    <div class="philosophy__sticky">
+      <p class="eyebrow" data-reveal>01 — The Kitchen</p>
+      <h2 class="h2" id="kitchen-title" data-reveal>Cooked over <em>oak, embers</em> &amp; patience</h2>
+    </div>
+
+    <div class="philosophy__body">
+      <p class="lead" data-reveal>
+        At the heart of Vespera is a hand-built oven that burns seasoned oak and almond wood from
+        open to close. Nothing here is rushed — the fire sets the pace.
+      </p>
+      <div class="philosophy__text" data-reveal-stagger>
+        <p>
+          Our cooking follows the coastline from Liguria to the Aegean: pasta rolled by hand every
+          afternoon, whole fish grilled on the bone, vegetables charred until they turn sweet. We buy
+          from farms in the Hudson Valley and day boats out of Montauk, and the menu changes with them.
+        </p>
+        <p>
+          The wine list leans natural and low-intervention — small growers from Sicily, Jura and the
+          Greek islands, poured by the glass so the table can wander.
+        </p>
+      </div>
+
+      <figure class="philosophy__figure" data-reveal>
+        <img
+          src={`${chef}?w=1200${q}`}
+          srcset={[600, 900, 1200, 1600].map((w) => `${chef}?w=${w}${q} ${w}w`).join(', ')}
+          sizes="(min-width: 860px) 55vw, 100vw"
+          width="1200"
+          height="800"
+          alt="A chef in a dark apron carefully plating a dish under warm copper pendant lamps"
+          loading="lazy"
+          decoding="async"
+        />
+        <figcaption>Evening service, the pass.</figcaption>
+      </figure>
+
+      <dl class="philosophy__facts" data-reveal-stagger>
+        <div><dt>Oven</dt><dd>Oak &amp; almond wood, 800°F</dd></div>
+        <div><dt>Pasta</dt><dd>Rolled by hand, daily</dd></div>
+        <div><dt>Cellar</dt><dd>140 natural labels</dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<style>
+  .philosophy__grid {
+    display: grid;
+    gap: clamp(2.5rem, 6vw, 6rem);
+  }
+  .philosophy__sticky,
+  .philosophy__body { min-width: 0; }
+
+  @media (min-width: 860px) {
+    .philosophy__grid { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
+    .philosophy__sticky {
+      position: sticky;
+      top: calc(var(--header-h) + 3rem);
+      align-self: start;
+    }
+  }
+
+  .philosophy__body .lead { margin: 0 0 2rem; }
+  .philosophy__text p {
+    margin: 0 0 1.25rem;
+    color: var(--text-dim);
+    max-width: 58ch;
+  }
+  .philosophy__figure {
+    margin: clamp(2.5rem, 6vw, 4.5rem) 0;
+  }
+  .philosophy__figure img {
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+  }
+  @media (min-width: 640px) {
+    .philosophy__figure img { aspect-ratio: 3 / 2; }
+  }
+  .philosophy__figure figcaption {
+    margin-top: 0.85rem;
+    font-size: 0.75rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--text-faint);
+  }
+  .philosophy__facts {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
+    margin: 0;
+    border-top: var(--line);
+  }
+  .philosophy__facts div {
+    padding: 1.25rem 0;
+    border-bottom: var(--line);
+    min-width: 0;
+  }
+  .philosophy__facts dt {
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+  .philosophy__facts dd {
+    margin: 0.35rem 0 0;
+    font-family: var(--serif);
+    font-size: 1.35rem;
+  }
+</style>

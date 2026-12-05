@@ -1,0 +1,89 @@
+---
+const img = 'https://images.unsplash.com/photo-1543007630-9710e4a00a20';
+const q = '&fit=crop&q=70&auto=format';
+---
+<section class="atmo parallax" id="atmosphere" data-parallax aria-labelledby="atmo-title">
+  <div class="parallax__media" aria-hidden="true">
+    <img
+      src={`${img}?w=1920${q}`}
+      srcset={[640, 1024, 1600, 2400].map((w) => `${img}?w=${w}${q} ${w}w`).join(', ')}
+      sizes="100vw"
+      width="1920"
+      height="1280"
+      alt=""
+      loading="lazy"
+      decoding="async"
+    />
+  </div>
+  <div class="atmo__shade" aria-hidden="true"></div>
+
+  <div class="container atmo__content">
+    <p class="eyebrow" data-reveal>03 — Atmosphere</p>
+    <h2 class="visually-hidden" id="atmo-title">Atmosphere</h2>
+    <blockquote class="atmo__quote" data-reveal>
+      <p>“We light the oven at four and let it burn until the last glass is poured. Good evenings
+      shouldn’t have a clock.”</p>
+      <footer>— Chef Marco Delacroix, Vespera</footer>
+    </blockquote>
+    <ul class="atmo__notes" data-reveal-stagger>
+      <li>Candlelit dining room, 48 seats</li>
+      <li>Twelve-seat walnut bar</li>
+      <li>Vinyl after 10pm, Fri &amp; Sat</li>
+    </ul>
+  </div>
+</section>
+
+<style>
+  .atmo {
+    min-height: clamp(560px, 100vh, 980px);
+    display: flex;
+    align-items: center;
+    padding-block: var(--section-y);
+    border-block: var(--line);
+  }
+  .atmo__shade {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background:
+      linear-gradient(180deg, #121110 0%, rgba(18, 17, 16, 0.55) 22%, rgba(18, 17, 16, 0.55) 78%, #121110 100%),
+      rgba(18, 17, 16, 0.25);
+  }
+  .atmo__content { min-width: 0; }
+  .atmo__quote { margin: 0; }
+  .atmo__quote p {
+    margin: 0;
+    font-family: var(--serif);
+    font-style: italic;
+    font-weight: 400;
+    font-size: clamp(2rem, 1.2rem + 3.6vw, 4.5rem);
+    line-height: 1.08;
+    max-width: 21ch;
+    text-wrap: balance;
+  }
+  .atmo__quote footer {
+    margin-top: 2rem;
+    font-size: 0.75rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+  .atmo__notes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem 2.5rem;
+    margin: clamp(3rem, 7vw, 5rem) 0 0;
+    padding: 1.25rem 0 0;
+    list-style: none;
+    border-top: var(--line);
+    font-size: 0.85rem;
+    color: var(--text-dim);
+  }
+  .visually-hidden {
+    position: absolute !important;
+    width: 1px; height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+</style>

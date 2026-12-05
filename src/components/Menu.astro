@@ -1,0 +1,214 @@
+---
+import { menu, categories } from '../data/menu.js';
+
+const slug = (s) => s.toLowerCase().replace(/&/g, 'and').replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
+const tabs = ['All', ...categories];
+const grouped = categories
+  .map((c) => ({ name: c, items: menu.filter((i) => i.category === c) }))
+  .filter((g) => g.items.length);
+---
+<section class="section menu" id="menu" aria-labelledby="menu-title">
+  <div class="container">
+    <header class="menu__head">
+      <p class="eyebrow" data-reveal>02 — The Menu</p>
+      <h2 class="h2" id="menu-title" data-reveal>Tonight at <em>Vespera</em></h2>
+      <p class="menu__intro" data-reveal>
+        A short menu that follows the market and the fire. Plates are made for sharing —
+        we suggest two or three per person.
+      </p>
+    </header>
+
+    <div class="menu__tabs" role="toolbar" aria-label="Filter menu by category" data-reveal>
+      {tabs.map((t, i) => (
+        <button type="button" class="menu__tab" data-filter={t === 'All' ? 'all' : slug(t)} aria-pressed={i === 0 ? 'true' : 'false'}>
+          {t}
+        </button>
+      ))}
+    </div>
+
+    <div class="menu__list" data-menu-list aria-live="polite">
+      {grouped.map((g) => (
+        <section class="menu__group" data-category={slug(g.name)} aria-label={g.name}>
+          <h3 class="menu__cat" data-reveal>{g.name}</h3>
+          <ul class="menu__items">
+            {g.items.map((item) => (
+              <li class:list={['dish', { 'is-sold-out': item.soldOut }]} data-reveal>
+                <div class="dish__main">
+                  <div class="dish__title">
+                    <span class="dish__name">{item.name}</span>
+                    {item.tags?.map((t) => <abbr class="dish__tag" title={t === 'V' ? 'Vegetarian' : t === 'GF' ? 'Gluten-free' : t}>{t}</abbr>)}
+                    {item.special && !item.soldOut && <span class="badge badge--special">Tonight’s Special</span>}
+                    {item.soldOut && <span class="badge badge--sold">Sold Out</span>}
+                  </div>
+                  {item.description && <p class="dish__desc">{item.description}</p>}
+                </div>
+                <span class="dish__price">${item.price}</span>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))}
+    </div>
+
+    <p class="menu__legend" data-reveal>
+      <span><abbr>V</abbr> Vegetarian</span>
+      <span><abbr>GF</abbr> Gluten-free</span>
+      <span>Please tell your server about any allergies.</span>
+    </p>
+  </div>
+</section>
+
+<style is:global>
+  .menu__head { max-width: 46rem; margin-bottom: clamp(2.5rem, 6vw, 4rem); }
+  .menu__intro { margin: 1.5rem 0 0; color: var(--text-dim); max-width: 52ch; }
+
+  .menu__tabs {
+    display: flex;
+    gap: 0.5rem;
+    min-width: 0;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+    padding-bottom: 1.25rem;
+    margin-bottom: clamp(1.5rem, 4vw, 2.5rem);
+    border-bottom: var(--line);
+    -webkit-mask-image: linear-gradient(90deg, #000 85%, transparent);
+    mask-image: linear-gradient(90deg, #000 85%, transparent);
+  }
+  .menu__tabs::-webkit-scrollbar { display: none; }
+  @media (min-width: 1000px) {
+    .menu__tabs { flex-wrap: wrap; -webkit-mask-image: none; mask-image: none; }
+  }
+  .menu__tab {
+    flex: 0 0 auto;
+    padding: 0.6rem 1.05rem;
+    border: 1px solid rgba(244, 239, 230, 0.14);
+    border-radius: 999px;
+    background: transparent;
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--text-dim);
+    cursor: pointer;
+    white-space: nowrap;
+    transition: color 0.3s, border-color 0.3s, background-color 0.3s;
+  }
+  .menu__tab:hover { color: var(--text); border-color: rgba(197, 164, 126, 0.6); }
+  .menu__tab[aria-pressed='true'] {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #121110;
+  }
+
+  .menu__list { min-width: 0; }
+  .menu__group { padding-top: clamp(1.5rem, 4vw, 2.5rem); }
+  .menu__group[hidden] { display: none; }
+  .menu__group.is-entering { animation: menu-in 0.6s var(--ease-out) both; }
+  @keyframes menu-in {
+    from { opacity: 0; transform: translate3d(0, 12px, 0); }
+    to { opacity: 1; transform: none; }
+  }
+
+  .menu__cat {
+    margin: 0 0 0.5rem;
+    font-family: var(--serif);
+    font-style: italic;
+    font-weight: 400;
+    font-size: clamp(1.6rem, 1.2rem + 1.4vw, 2.4rem);
+    color: var(--accent);
+  }
+  .menu__items {
+    display: grid;
+    gap: 0 clamp(2rem, 6vw, 5rem);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  @media (min-width: 900px) {
+    .menu__items { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+
+  .dish {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 1.25rem;
+    align-items: baseline;
+    padding: 1.35rem 0;
+    border-bottom: var(--line);
+    min-width: 0;
+  }
+  .dish__main { min-width: 0; }
+  .dish__title {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.4rem 0.6rem;
+  }
+  .dish__name {
+    font-family: var(--serif);
+    font-size: clamp(1.3rem, 1.15rem + 0.5vw, 1.6rem);
+    font-weight: 500;
+    line-height: 1.2;
+    overflow-wrap: anywhere;
+  }
+  .dish__tag, .menu__legend abbr {
+    font-size: 0.64rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-decoration: none;
+    color: var(--accent);
+    border: 1px solid rgba(197, 164, 126, 0.45);
+    padding: 0.05rem 0.35rem;
+    border-radius: 3px;
+    cursor: help;
+  }
+  .dish__desc {
+    margin: 0.35rem 0 0;
+    font-size: 0.9rem;
+    line-height: 1.55;
+    color: var(--text-dim);
+    max-width: 48ch;
+  }
+  .dish__price {
+    font-size: 1rem;
+    font-weight: 400;
+    font-variant-numeric: tabular-nums;
+    color: var(--text);
+    white-space: nowrap;
+  }
+
+  .badge {
+    font-size: 0.6rem;
+    font-weight: 500;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    padding: 0.2rem 0.5rem;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+  .badge--special { background: rgba(197, 164, 126, 0.16); color: var(--accent); }
+  .badge--sold { border: 1px solid rgba(244, 239, 230, 0.2); color: var(--text-faint); }
+
+  .dish.is-sold-out .dish__name,
+  .dish.is-sold-out .dish__desc,
+  .dish.is-sold-out .dish__price { color: var(--text-faint); }
+  .dish.is-sold-out .dish__price { text-decoration: line-through; }
+  .dish.is-sold-out .dish__tag { opacity: 0.5; }
+
+  .menu__legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem 2rem;
+    margin: clamp(2.5rem, 5vw, 3.5rem) 0 0;
+    font-size: 0.8rem;
+    color: var(--text-faint);
+  }
+  .menu__legend span { display: inline-flex; align-items: center; gap: 0.5rem; }
+  .menu__legend abbr { cursor: default; }
+</style>
+
+<script>
+  import { initMenu } from '../scripts/menu.js';
+  initMenu();
+</script>
