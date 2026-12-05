@@ -2,23 +2,6 @@
 ---
 <footer class="footer">
   <div class="container">
-    <div class="footer__grid">
-      <div class="footer__brand">
-        <p class="footer__logo">VESPERA</p>
-        <p class="footer__tag">Mediterranean &amp; Wood-Fired Kitchen</p>
-      </div>
-      <div>
-        <h3 class="footer__h">Hours</h3>
-        <p>Tue–Thu 5pm–11pm<br />Fri–Sat 5pm–12am<br />Sun 5pm–10pm · Mon Closed</p>
-      </div>
-      <div>
-        <h3 class="footer__h">Follow</h3>
-        <ul class="footer__links">
-          <li><a href="https://www.instagram.com/vesperanyc" target="_blank" rel="noopener">Instagram</a></li>
-          <li><a href="mailto:hello@vesperanyc.com">hello@vesperanyc.com</a></li>
-        </ul>
-      </div>
-    </div>
     <p class="footer__credit">
       Photographs from <a href="https://unsplash.com" target="_blank" rel="noopener">Unsplash</a>, used under the{' '}
       <a href="https://unsplash.com/license" target="_blank" rel="noopener">Unsplash License</a>. © 2026 Vespera NYC
@@ -28,48 +11,19 @@
 
 <style>
   .footer {
-    padding-block: clamp(4rem, 9vw, 7rem) 2.5rem;
+    padding-block: 1.75rem;
     border-top: var(--line);
     background: #0e0d0c;
-    font-size: 0.9rem;
-    color: var(--text-dim);
   }
-  .footer__grid {
-    display: grid;
-    gap: 2.5rem 2rem;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+  .footer__credit {
+    margin: 0;
+    font-size: 0.75rem;
+    color: var(--text-faint);
   }
-  .footer__grid > * { min-width: 0; }
-  .footer__grid p { margin: 0; }
-  .footer__logo {
-    font-family: var(--serif);
-    font-size: 2rem;
-    letter-spacing: 0.3em;
-    color: var(--text);
-  }
-  .footer__tag { margin-top: 0.4rem !important; font-size: 0.8rem; }
-  .footer__h {
-    margin: 0 0 0.8rem;
-    font-size: 0.7rem;
-    font-weight: 500;
-    letter-spacing: 0.2em;
-    text-transform: uppercase;
-    color: var(--accent);
-  }
-  .footer__links { margin: 0; padding: 0; list-style: none; display: grid; gap: 0.4rem; }
   .footer a {
-    color: var(--text);
-    overflow-wrap: anywhere;
+    color: var(--text-dim);
     text-decoration: none;
     text-underline-offset: 0.25em;
   }
   .footer a:hover { text-decoration: underline; text-decoration-thickness: 1px; }
-  .footer__credit {
-    margin: clamp(3rem, 7vw, 5rem) 0 0;
-    padding-top: 1.5rem;
-    border-top: var(--line);
-    font-size: 0.75rem;
-    color: var(--text-faint);
-  }
-  .footer__credit a { color: var(--text-dim); }
 </style>

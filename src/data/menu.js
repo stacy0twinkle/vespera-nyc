@@ -26,7 +26,7 @@ export const menu = [
   { category: 'Handmade Pasta', name: 'Lamb Ragù Pappardelle', description: 'Slow-braised lamb shoulder, rosemary, San Marzano, aged pecorino.', price: 32, tags: [] },
   { category: 'Handmade Pasta', name: 'Squid Ink Linguine', description: 'Wild prawns, garlic, Calabrian chili, bottarga breadcrumbs.', price: 34, tags: [] },
   { category: 'Handmade Pasta', name: 'Ricotta Agnolotti', description: 'Brown butter, crisp sage, toasted hazelnuts, Parmigiano Reggiano.', price: 29, tags: ['V'] },
-  { category: 'Handmade Pasta', name: 'Wild Mushroom Tagliatelle', description: 'Maitake & chanterelle, thyme, egg yolk, shaved parmigiano.', price: 30, tags: ['V'], soldOut: true },
+  { category: 'Handmade Pasta', name: 'Wild Mushroom Tagliatelle', description: 'Maitake & chanterelle, thyme, egg yolk, shaved parmigiano.', price: 30, tags: ['V'] },
 
   // Wood-Fired Mains
   { category: 'Wood-Fired Mains', name: 'Whole Branzino', description: 'Grilled over oak, salsa verde, charred lemon, wild greens.', price: 42, tags: ['GF'] },
@@ -43,7 +43,7 @@ export const menu = [
   // Desserts
   { category: 'Desserts', name: 'Olive Oil Cake', description: 'Citrus glaze, crème fraîche, candied orange peel.', price: 14, tags: ['V'] },
   { category: 'Desserts', name: 'Dark Chocolate Budino', description: 'Salted caramel, cocoa nib crumble, whipped mascarpone.', price: 13, tags: ['V', 'GF'] },
-  { category: 'Desserts', name: 'Burnt Honey Panna Cotta', description: 'Roasted figs, thyme, pistachio.', price: 13, tags: ['V', 'GF'], soldOut: true },
+  { category: 'Desserts', name: 'Burnt Honey Panna Cotta', description: 'Roasted figs, thyme, pistachio.', price: 13, tags: ['V', 'GF'] },
 
   // Wine & Aperitifs
   { category: 'Wine & Aperitifs', name: 'Vespera Spritz', description: 'Select aperitivo, Lambrusco, blood orange, soda.', price: 16, tags: [] },
