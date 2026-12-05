@@ -1,5 +1,4 @@
-// Default Vespera menu. Used when PUBLIC_MENU_CSV_URL is not set
-// (or when the Google Sheet cannot be loaded).
+// Vespera menu — the single source of truth for the Menu section (rendered at build time).
 //
 // Fields: category, name, description, price (number, USD), tags ('V' vegetarian, 'GF' gluten-free),
 //         special (Tonight's Special badge), soldOut (muted, "Sold Out" badge).

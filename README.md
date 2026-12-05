@@ -18,15 +18,8 @@ npm run preview   # serve the built dist/
 
 ## Menu
 
-- Default menu: `src/data/menu.js` (category, name, description, price, tags `V`/`GF`, `special`, `soldOut`).
-- Live menu from Google Sheets (optional):
-  1. Create a sheet with columns `category, name, description, price, tags, special, sold_out`.
-     `category` must be one of: Starters, Handmade Pasta, Wood-Fired Mains, Sides, Desserts, Wine & Aperitifs.
-     `special` / `sold_out`: `TRUE` / `FALSE`.
-  2. File → Share → **Publish to web** → select the sheet → **Comma-separated values (.csv)** → Publish. Copy the URL.
-  3. Copy `.env.example` to `.env` and set `PUBLIC_MENU_CSV_URL=<that URL>` (or set the same variable in your host's dashboard).
-  4. Rebuild. The site renders the default menu instantly, then fetches the sheet in the browser on every visit,
-     so price / “Sold Out” changes in the sheet appear without redeploying. If the sheet fails to load, the default menu stays.
+The menu lives in `src/data/menu.js` (category, name, description, price, tags `V`/`GF`,
+`special`, `soldOut`). Edit it, commit and push — the site rebuilds with the new menu.
 
 ## Publish to GitHub
 
@@ -42,9 +35,10 @@ npm run preview   # serve the built dist/
 ## Deploy as a free Static Site
 
 **Render (Static Site — never sleeps):**
-New → Static Site → connect the repo →
-Build command `npm ci && npm run build`, Publish directory `dist` →
-(optional) Environment → add `PUBLIC_MENU_CSV_URL` → Create Static Site.
+New → Blueprint → connect the repo. Render reads `render.yaml` (build `npm ci && npm run build`,
+publish `./dist`) and applies the security headers (CSP, X-Frame-Options, nosniff, Referrer-Policy,
+Permissions-Policy). Creating it manually as New → Static Site works too, but then add the headers
+from `render.yaml` under *Settings → Headers*.
 
 **Alternatives (same settings):**
 - **Netlify:** Add new site → Import from Git → build `npm run build`, publish `dist`.
