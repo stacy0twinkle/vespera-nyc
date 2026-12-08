@@ -7,7 +7,7 @@ const grouped = categories
   .map((c) => ({ name: c, items: menu.filter((i) => i.category === c) }))
   .filter((g) => g.items.length);
 ---
-<section class="section menu" id="menu" aria-labelledby="menu-title">
+<section class="section menu fit-screen" id="menu" aria-labelledby="menu-title">
   <div class="container">
     <header class="menu__head">
       <p class="eyebrow" data-reveal>02 · The Menu</p>
@@ -59,8 +59,20 @@ const grouped = categories
 </section>
 
 <style is:global>
-  .menu__head { max-width: 46rem; margin-bottom: clamp(2.5rem, 6vw, 4rem); }
-  .menu__intro { margin: 1.5rem 0 0; color: var(--text-dim); max-width: 52ch; }
+  .section.menu.fit-screen { padding-block: clamp(0.75rem, 3vh, 3rem); }
+  .menu__head { margin-bottom: clamp(1rem, 4vh, 3rem); }
+  @media (min-width: 900px) {
+    .menu__head {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      column-gap: clamp(2rem, 5vw, 5rem);
+      align-items: end;
+    }
+    .menu__head .eyebrow { grid-column: 1 / -1; }
+    .menu__head .menu__intro { margin: 0; }
+  }
+  .menu__head .eyebrow { margin-bottom: clamp(0.75rem, 2.5vh, 1.5rem); }
+  .menu__intro { margin: clamp(0.5rem, 2vh, 1.5rem) 0 0; color: var(--text-dim); max-width: 52ch; }
 
   .menu__tabs {
     display: flex;
@@ -69,8 +81,8 @@ const grouped = categories
     overflow-x: auto;
     overscroll-behavior-x: contain;
     scrollbar-width: none;
-    padding-bottom: 1.25rem;
-    margin-bottom: clamp(1.5rem, 4vw, 2.5rem);
+    padding-bottom: clamp(0.6rem, 2vh, 1.25rem);
+    margin-bottom: clamp(0.25rem, 1vh, 1rem);
     border-bottom: var(--line);
     -webkit-mask-image: linear-gradient(90deg, #000 85%, transparent);
     mask-image: linear-gradient(90deg, #000 85%, transparent);
@@ -102,7 +114,12 @@ const grouped = categories
   }
 
   .menu__list { min-width: 0; }
-  .menu__group { padding-top: clamp(1.5rem, 4vw, 2.5rem); }
+  .menu__group { padding-top: clamp(0.75rem, 3vh, 2.5rem); }
+  /* one category selected: the active tab already names it */
+  .menu.is-filtered .menu__cat {
+    position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap;
+  }
+  .menu.is-filtered .menu__group { padding-top: 0; }
   .menu__group[hidden] { display: none; }
   .menu__group.is-entering { animation: menu-in 0.6s var(--ease-out) both; }
   @keyframes menu-in {
@@ -128,13 +145,16 @@ const grouped = categories
   @media (min-width: 900px) {
     .menu__items { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   }
+  @media (min-width: 1000px) {
+    .menu.is-filtered .menu__items { grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: clamp(1.5rem, 3vw, 3rem); }
+  }
 
   .dish {
     display: grid;
     grid-template-columns: minmax(0, 1fr) auto;
     gap: 1.25rem;
     align-items: baseline;
-    padding: 1.35rem 0;
+    padding: clamp(0.65rem, 2vh, 1.3rem) 0;
     border-bottom: var(--line);
     min-width: 0;
   }
@@ -147,7 +167,7 @@ const grouped = categories
   }
   .dish__name {
     font-family: var(--serif);
-    font-size: clamp(1.3rem, 1.15rem + 0.5vw, 1.6rem);
+    font-size: clamp(1.15rem, min(1.15rem + 0.5vw, 3.6vh), 1.6rem);
     font-weight: 500;
     line-height: 1.2;
     overflow-wrap: anywhere;
@@ -200,7 +220,7 @@ const grouped = categories
     display: flex;
     flex-wrap: wrap;
     gap: 0.75rem 2rem;
-    margin: clamp(2.5rem, 5vw, 3.5rem) 0 0;
+    margin: clamp(1rem, 3vh, 3rem) 0 0;
     font-size: 0.8rem;
     color: var(--text-faint);
   }
