@@ -208,3 +208,6 @@ section[id] { scroll-margin-top: var(--header-h); }
   .hero__media img { animation: none !important; transform: none !important; }
   .parallax__media { transform: none !important; inset: 0; will-change: auto; }
 }
+
+/* No double-tap zoom delay on tappable things. */
+a, button, input, select, textarea, label, summary { touch-action: manipulation; }
