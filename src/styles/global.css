@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Vespera — global styles (cinematic-scroll-website standards)
+   Vespera: global styles (cinematic-scroll-website standards)
    ========================================================================== */
 
 :root {
@@ -131,6 +131,16 @@ section[id] { scroll-margin-top: var(--header-h); }
 }
 
 .section { padding-block: var(--section-y); }
+
+/* A section that is exactly one screen tall (below the fixed header), content centred. */
+.section.fit-screen {
+  min-height: calc(100vh - var(--header-h));
+  min-height: calc(100svh - var(--header-h));
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding-block: clamp(1rem, 4vh, 3.5rem);
+}
 .hairline { border: 0; border-top: var(--line); margin: 0; }
 
 /* ---------- Buttons ---------- */
@@ -193,7 +203,7 @@ section[id] { scroll-margin-top: var(--header-h); }
 .parallax__media img { width: 100%; height: 100%; object-fit: cover; }
 
 /* ==========================================================================
-   Reduced motion — mandatory
+   Reduced motion (mandatory)
    ========================================================================== */
 
 @media (prefers-reduced-motion: reduce) {

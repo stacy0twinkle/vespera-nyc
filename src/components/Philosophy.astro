@@ -2,12 +2,25 @@
 const chef = 'https://images.unsplash.com/photo-1577219491135-ce391730fb2c';
 const q = '&fit=crop&q=72&auto=format';
 ---
-<section class="section philosophy" id="kitchen" aria-labelledby="kitchen-title">
+<section class="section philosophy fit-screen" id="kitchen" aria-labelledby="kitchen-title">
   <div class="container philosophy__grid">
-    <div class="philosophy__sticky">
-      <p class="eyebrow" data-reveal>01 — The Kitchen</p>
+    <header class="philosophy__head">
+      <p class="eyebrow" data-reveal>01 · The Kitchen</p>
       <h2 class="h2" id="kitchen-title" data-reveal>Cooked over <em>oak, embers</em> &amp; patience</h2>
-    </div>
+    </header>
+
+    <figure class="philosophy__figure" data-reveal>
+      <img
+        src={`${chef}?w=1200${q}`}
+        srcset={[600, 900, 1200, 1600].map((w) => `${chef}?w=${w}${q} ${w}w`).join(', ')}
+        sizes="(min-width: 860px) 50vw, 100vw"
+        width="1200"
+        height="800"
+        alt="A chef in a dark apron carefully plating a dish under warm copper pendant lamps"
+        loading="lazy"
+        decoding="async"
+      />
+    </figure>
 
     <div class="philosophy__body">
       <p class="lead" data-reveal>
@@ -26,90 +39,87 @@ const q = '&fit=crop&q=72&auto=format';
         </p>
       </div>
 
-      <figure class="philosophy__figure" data-reveal>
-        <img
-          src={`${chef}?w=1200${q}`}
-          srcset={[600, 900, 1200, 1600].map((w) => `${chef}?w=${w}${q} ${w}w`).join(', ')}
-          sizes="(min-width: 860px) 55vw, 100vw"
-          width="1200"
-          height="800"
-          alt="A chef in a dark apron carefully plating a dish under warm copper pendant lamps"
-          loading="lazy"
-          decoding="async"
-        />
-        <figcaption>Evening service, the pass.</figcaption>
-      </figure>
-
-      <dl class="philosophy__facts" data-reveal-stagger>
-        <div><dt>Oven</dt><dd>Oak &amp; almond wood, 800°F</dd></div>
-        <div><dt>Pasta</dt><dd>Rolled by hand, daily</dd></div>
-        <div><dt>Cellar</dt><dd>140 natural labels</dd></div>
-      </dl>
     </div>
+
+    <dl class="philosophy__facts" data-reveal-stagger>
+      <div><dt>Oven</dt><dd>Oak &amp; almond, 800°F</dd></div>
+      <div><dt>Pasta</dt><dd>Rolled daily</dd></div>
+      <div><dt>Cellar</dt><dd>140 natural labels</dd></div>
+    </dl>
   </div>
 </section>
 
 <style>
   .philosophy__grid {
     display: grid;
-    gap: clamp(2.5rem, 6vw, 6rem);
+    gap: clamp(1rem, 3vh, 2.5rem) clamp(2rem, 5vw, 5rem);
   }
-  .philosophy__sticky,
-  .philosophy__body { min-width: 0; }
+  .philosophy__grid > * { min-width: 0; }
+  .philosophy__head .eyebrow { margin-bottom: clamp(0.75rem, 2.5vh, 1.5rem); }
 
-  @media (min-width: 860px) {
-    .philosophy__grid { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
-    .philosophy__sticky {
-      position: sticky;
-      top: calc(var(--header-h) + 3rem);
-      align-self: start;
-    }
-  }
-
-  .philosophy__body .lead { margin: 0 0 2rem; }
-  .philosophy__text p {
-    margin: 0 0 1.25rem;
-    color: var(--text-dim);
-    max-width: 58ch;
-  }
-  .philosophy__figure {
-    margin: clamp(2.5rem, 6vw, 4.5rem) 0;
-  }
+  .philosophy__figure { margin: 0; }
   .philosophy__figure img {
     width: 100%;
-    aspect-ratio: 4 / 5;
+    height: 100%;
+    max-height: 30vh;
+    aspect-ratio: 16 / 10;
     object-fit: cover;
+    object-position: 50% 35%;
   }
-  @media (min-width: 640px) {
-    .philosophy__figure img { aspect-ratio: 3 / 2; }
+
+  .philosophy__body .lead {
+    margin: 0 0 clamp(0.75rem, 2.5vh, 1.5rem);
+    font-size: clamp(1.15rem, min(0.95rem + 0.9vw, 3.6vh), 1.65rem);
   }
-  .philosophy__figure figcaption {
-    margin-top: 0.85rem;
-    font-size: 0.75rem;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: var(--text-faint);
+  .philosophy__text p {
+    margin: 0 0 clamp(0.5rem, 1.6vh, 1rem);
+    color: var(--text-dim);
+    max-width: 72ch;
   }
+
   .philosophy__facts {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
-    margin: 0;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem;
+    margin: clamp(0.75rem, 2.5vh, 1.5rem) 0 0;
+    padding-top: clamp(0.6rem, 2vh, 1rem);
     border-top: var(--line);
   }
-  .philosophy__facts div {
-    padding: 1.25rem 0;
-    border-bottom: var(--line);
-    min-width: 0;
-  }
+  .philosophy__facts div { min-width: 0; }
   .philosophy__facts dt {
-    font-size: 0.7rem;
+    font-size: 0.68rem;
     letter-spacing: 0.2em;
     text-transform: uppercase;
     color: var(--accent);
   }
   .philosophy__facts dd {
-    margin: 0.35rem 0 0;
+    margin: 0.2rem 0 0;
     font-family: var(--serif);
-    font-size: 1.35rem;
+    font-size: clamp(1rem, 0.9rem + 0.4vw, 1.25rem);
+    line-height: 1.25;
+  }
+
+  /* Desktop: heading across the top, photo | text below. Whole section fits one screen. */
+  @media (min-width: 860px) {
+    .philosophy__grid {
+      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+      grid-template-rows: auto 1fr auto;
+      grid-template-areas:
+        'head head'
+        'figure body'
+        'facts body';
+      align-items: stretch;
+    }
+    .philosophy__facts { grid-area: facts; margin: 0; }
+    .philosophy__head { grid-area: head; }
+    .philosophy__figure { grid-area: figure; }
+    .philosophy__body { grid-area: body; align-self: center; }
+    .philosophy__figure { position: relative; min-height: 260px; }
+    .philosophy__figure img {
+      position: absolute;
+      inset: 0;
+      max-height: none;
+      aspect-ratio: auto;
+    }
   }
 </style>

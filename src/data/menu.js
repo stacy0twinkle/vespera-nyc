@@ -1,4 +1,4 @@
-// Vespera menu — the single source of truth for the Menu section (rendered at build time).
+// Vespera menu: the single source of truth for the Menu section (rendered at build time).
 //
 // Fields: category, name, description, price (number, USD), tags ('V' vegetarian, 'GF' gluten-free),
 //         special (Tonight's Special badge), soldOut (muted, "Sold Out" badge).
@@ -47,6 +47,6 @@ export const menu = [
   // Wine & Aperitifs
   { category: 'Wine & Aperitifs', name: 'Vespera Spritz', description: 'Select aperitivo, Lambrusco, blood orange, soda.', price: 16, tags: [] },
   { category: 'Wine & Aperitifs', name: 'Negroni Bianco', description: 'Gin, Cocchi Americano, Suze, grapefruit twist.', price: 17, tags: [] },
-  { category: 'Wine & Aperitifs', name: 'Etna Rosso, Sicily 2021', description: 'Nerello Mascalese — volcanic, red cherry, smoke. By the glass.', price: 19, tags: [] },
+  { category: 'Wine & Aperitifs', name: 'Etna Rosso, Sicily 2021', description: 'Nerello Mascalese: volcanic, red cherry, smoke. By the glass.', price: 19, tags: [] },
   { category: 'Wine & Aperitifs', name: 'Assyrtiko, Santorini 2023', description: 'Saline, bright lemon, crushed stone. By the glass.', price: 18, tags: [] },
 ];

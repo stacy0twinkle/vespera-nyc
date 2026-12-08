@@ -18,12 +18,12 @@ const q = '&fit=crop&q=70&auto=format';
   <div class="atmo__shade" aria-hidden="true"></div>
 
   <div class="container atmo__content">
-    <p class="eyebrow" data-reveal>03 — Atmosphere</p>
+    <p class="eyebrow" data-reveal>03 · Atmosphere</p>
     <h2 class="visually-hidden" id="atmo-title">Atmosphere</h2>
     <blockquote class="atmo__quote" data-reveal>
       <p>“We light the oven at four and let it burn until the last glass is poured. Good evenings
       shouldn’t have a clock.”</p>
-      <footer>— Chef Marco Delacroix, Vespera</footer>
+      <footer>Chef Marco Delacroix, Vespera</footer>
     </blockquote>
     <ul class="atmo__notes" data-reveal-stagger>
       <li>Candlelit dining room, 48 seats</li>
@@ -35,10 +35,11 @@ const q = '&fit=crop&q=70&auto=format';
 
 <style>
   .atmo {
-    min-height: clamp(560px, 100vh, 980px);
+    min-height: calc(100vh - var(--header-h));
+    min-height: calc(100svh - var(--header-h));
     display: flex;
     align-items: center;
-    padding-block: var(--section-y);
+    padding-block: clamp(1.5rem, 6vh, 4rem);
     border-block: var(--line);
   }
   .atmo__shade {
@@ -62,7 +63,7 @@ const q = '&fit=crop&q=70&auto=format';
     text-wrap: balance;
   }
   .atmo__quote footer {
-    margin-top: 2rem;
+    margin-top: clamp(0.75rem, 3vh, 2rem);
     font-size: 0.75rem;
     letter-spacing: 0.2em;
     text-transform: uppercase;
@@ -72,7 +73,7 @@ const q = '&fit=crop&q=70&auto=format';
     display: flex;
     flex-wrap: wrap;
     gap: 0.75rem 2.5rem;
-    margin: clamp(3rem, 7vw, 5rem) 0 0;
+    margin: clamp(1.25rem, 5vh, 4rem) 0 0;
     padding: 1.25rem 0 0;
     list-style: none;
     border-top: var(--line);
