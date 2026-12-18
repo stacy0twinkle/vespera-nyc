@@ -1,0 +1,49 @@
+---
+import Photo from './Photo.astro';
+import { photos } from '../data/site.js';
+const facts = [
+  { figure: '48', text: 'seats in the candlelit dining room' },
+  { figure: '12', text: 'seats at the walnut bar' },
+  { figure: '10 pm', text: 'records go on, Fridays and Saturdays' },
+];
+---
+<section class="statement" id="room" aria-labelledby="room-title">
+  <div class="statement__media" aria-hidden="true">
+    <Photo base={photos.longTable} alt="" ratio={0.6} sizes="100vw" widths={[800, 1200, 1800, 2400]} />
+  </div>
+  <div class="container statement__content">
+    <h2 class="display plain statement__title" id="room-title">The dining room</h2>
+    <ul class="statement__facts">
+      {facts.map((f) => (
+        <li>
+          <span class="display plain statement__figure">{f.figure}</span>
+          <span class="statement__text">{f.text}</span>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .statement { position: relative; display: grid; min-height: 100svh; background: var(--wine); overflow: hidden; }
+  .statement__media { position: absolute; inset: 0; }
+  .statement__media :global(.photo) { opacity: 0.4; }
+  .statement__content { position: relative; align-self: center; display: grid; gap: 48px; justify-items: center; text-align: center; padding-block: 96px; }
+  .statement__title { font-size: clamp(2.25rem, 1.6rem + 2.4vw, 3.5rem); }
+  .statement__facts {
+    display: grid;
+    gap: 32px;
+    width: 100%;
+    max-width: 960px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .statement__facts li { display: grid; gap: 8px; justify-items: center; }
+  .statement__figure { font-size: clamp(3.5rem, 2.5rem + 4vw, 6rem); line-height: 1; white-space: nowrap; }
+  .statement__text { max-width: 22ch; color: var(--on-wine-soft); font-size: 1.0625rem; }
+  @media (min-width: 768px) {
+    .statement__facts { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .statement__facts li + li { border-left: 1px solid var(--rule-wine); }
+  }
+</style>

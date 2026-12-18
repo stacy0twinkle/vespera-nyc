@@ -1,14 +1,10 @@
 ---
 import '../styles/global.css';
 
-interface Props {
-  title?: string;
-  description?: string;
-}
-
+interface Props { title?: string; description?: string }
 const {
-  title = 'Vespera · Mediterranean and Wood-Fired Kitchen · West Village, NYC',
-  description = 'Wood-fired cooking, natural wines and late evenings in the West Village. Vespera, 84 Perry Street, New York.',
+  title = 'Vespera, wood-fired restaurant and wine bar in the West Village, New York',
+  description = 'Sicilian cooking from a wood oven, handmade pasta and Sicilian wine on Perry Street in the West Village. Open Tuesday to Sunday from 5 pm.',
 } = Astro.props;
 ---
 <!doctype html>
@@ -17,32 +13,22 @@ const {
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="dark" />
-    <meta name="theme-color" content="#121110" />
+    <meta name="theme-color" content="#3a0d14" />
     <meta name="referrer" content="strict-origin-when-cross-origin" />
     <title>{title}</title>
     <meta name="description" content={description} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
-    <meta property="og:image" content="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=1200&h=630&fit=crop&q=75&auto=format" />
+    <meta property="og:image" content="https://images.unsplash.com/photo-1778694277039-5cbf0b9a1fcf?w=1200&h=630&fit=crop&q=75&auto=format" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-
-    <!-- Enables reveal animations only when JS runs (progressive enhancement) -->
-    <script src="/js-flag.js" is:inline></script>
-
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="preconnect" href="https://images.unsplash.com" />
-    <link
-      rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@300;400;500&display=swap"
-    />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..600;1,6..96,400..600&family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&display=swap" />
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
     <slot />
-    <script>
-      import '../scripts/cinematic.js';
-    </script>
   </body>
 </html>

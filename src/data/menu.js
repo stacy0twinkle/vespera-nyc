@@ -1,52 +1,50 @@
 // Vespera menu: the single source of truth for the Menu section (rendered at build time).
 //
-// Fields: category, name, description, price (number, USD), tags ('V' vegetarian, 'GF' gluten-free),
-//         special (Tonight's Special badge), soldOut (muted, "Sold Out" badge).
+// Fields: category, name, description, price (number, USD), tags ('V' vegetarian, 'GF' gluten-free).
 
 export const categories = [
   'Starters',
-  'Handmade Pasta',
-  'Wood-Fired Mains',
+  'Handmade pasta',
+  'Wood-fired mains',
   'Sides',
   'Desserts',
-  'Wine and Aperitifs',
+  'Wine and aperitifs',
 ];
 
 export const menu = [
   // Starters
-  { category: 'Starters', name: 'Burrata and Heirloom Tomatoes', description: 'Blistered cherry tomatoes, basil oil, flaky salt, grilled sourdough.', price: 19, tags: ['V'] },
-  { category: 'Starters', name: 'Charred Octopus', description: 'Shaved fennel, Castelvetrano olives, smoked paprika oil, Meyer lemon.', price: 24, tags: ['GF'] },
-  { category: 'Starters', name: 'Hamachi Crudo', description: 'Blood orange, Calabrian chili, fennel pollen, cold-pressed olive oil.', price: 21, tags: ['GF'], special: true },
-  { category: 'Starters', name: 'Wood-Roasted Bone Marrow', description: 'Parsley and caper gremolata, sea salt, charred country bread.', price: 22, tags: [] },
-  { category: 'Starters', name: 'Whipped Feta and Ember Peppers', description: 'Hot honey, toasted sesame, warm flatbread from the oven.', price: 17, tags: ['V'] },
+  { category: 'Starters', name: 'Panelle', description: 'Chickpea fritters, lemon and salt. The way they are sold in Palermo.', price: 9, tags: ['V', 'GF'] },
+  { category: 'Starters', name: 'Caponata', description: 'Eggplant, celery, capers and raisins in sweet and sour sauce. Served at room temperature.', price: 12, tags: ['V', 'GF'] },
+  { category: 'Starters', name: 'Burrata', description: 'With tomatoes roasted in the oven, basil and grilled bread.', price: 18, tags: ['V'] },
+  { category: 'Starters', name: 'Sarde a beccafico', description: 'Sardines rolled around breadcrumbs, pine nuts and currants, baked with bay leaves.', price: 17, tags: [] },
+  { category: 'Starters', name: 'Arancine', description: 'Two rice balls, one with beef ragù and peas, one with ham and caciocavallo.', price: 14, tags: [] },
 
-  // Handmade Pasta
-  { category: 'Handmade Pasta', name: 'Cacio e Pepe Tonnarelli', description: 'Pecorino Romano, toasted Tellicherry pepper, a little pasta water.', price: 26, tags: ['V'] },
-  { category: 'Handmade Pasta', name: 'Lamb Ragù Pappardelle', description: 'Slow-braised lamb shoulder, rosemary, San Marzano, aged pecorino.', price: 32, tags: [] },
-  { category: 'Handmade Pasta', name: 'Squid Ink Linguine', description: 'Wild prawns, garlic, Calabrian chili, bottarga breadcrumbs.', price: 34, tags: [] },
-  { category: 'Handmade Pasta', name: 'Ricotta Agnolotti', description: 'Brown butter, crisp sage, toasted hazelnuts, Parmigiano Reggiano.', price: 29, tags: ['V'] },
-  { category: 'Handmade Pasta', name: 'Wild Mushroom Tagliatelle', description: 'Maitake and chanterelle, thyme, egg yolk, shaved parmigiano.', price: 30, tags: ['V'] },
+  // Handmade pasta
+  { category: 'Handmade pasta', name: 'Spaghetti al pomodoro', description: 'San Marzano tomatoes, basil and good olive oil. Nothing else.', price: 22, tags: ['V'] },
+  { category: 'Handmade pasta', name: 'Pasta con le sarde', description: 'Bucatini, fresh sardines, wild fennel, saffron and toasted breadcrumbs.', price: 28, tags: [] },
+  { category: 'Handmade pasta', name: 'Busiate al pesto trapanese', description: 'Twisted pasta from Trapani with almonds, raw tomato, basil and garlic.', price: 25, tags: ['V'] },
+  { category: 'Handmade pasta', name: 'Pasta alla Norma', description: 'Rigatoni, fried eggplant, tomato and salted ricotta.', price: 24, tags: ['V'] },
 
-  // Wood-Fired Mains
-  { category: 'Wood-Fired Mains', name: 'Whole Branzino', description: 'Grilled over oak, salsa verde, charred lemon, wild greens.', price: 42, tags: ['GF'] },
-  { category: 'Wood-Fired Mains', name: 'Lamb Chops Scottadito', description: 'Mint and pistachio pesto, smoked yogurt, ember-roasted shallots.', price: 46, tags: ['GF'], special: true },
-  { category: 'Wood-Fired Mains', name: 'Half Chicken al Mattone', description: 'Brick-pressed, Aleppo pepper, garlic confit, pan jus.', price: 36, tags: ['GF'] },
-  { category: 'Wood-Fired Mains', name: 'Dry-Aged Ribeye for Two', description: '40-day dry-aged, bone-in, rosemary salt, bone marrow butter.', price: 118, tags: ['GF'] },
-  { category: 'Wood-Fired Mains', name: 'Roasted Cauliflower Steak', description: 'Tahini, golden raisins, pine nuts, chermoula.', price: 28, tags: ['V', 'GF'] },
+  // Wood-fired mains
+  { category: 'Wood-fired mains', name: 'Swordfish', description: 'A thick steak from the grill with salmoriglio, lemon, oregano and olive oil.', price: 38, tags: ['GF'] },
+  { category: 'Wood-fired mains', name: 'Half chicken', description: 'Roasted in the oven over potatoes, with lemon and oregano.', price: 34, tags: ['GF'] },
+  { category: 'Wood-fired mains', name: 'Pork and fennel sausage', description: 'Made for us in Brooklyn, with grapes roasted alongside and bread.', price: 29, tags: [] },
+  { category: 'Wood-fired mains', name: 'Lamb shoulder for two', description: 'Cooked overnight in the oven as it cools. Potatoes and rosemary.', price: 86, tags: ['GF'] },
 
   // Sides
-  { category: 'Sides', name: 'Crispy Smashed Potatoes', description: 'Rosemary, garlic aioli, Parmigiano.', price: 11, tags: ['V', 'GF'] },
-  { category: 'Sides', name: 'Ember-Roasted Carrots', description: 'Labneh, dukkah, orange blossom honey.', price: 12, tags: ['V', 'GF'] },
-  { category: 'Sides', name: 'Charred Broccolini', description: 'Anchovy breadcrumbs, chili, lemon zest.', price: 13, tags: [] },
+  { category: 'Sides', name: 'Oven potatoes', description: 'Oregano, sea salt.', price: 10, tags: ['V', 'GF'] },
+  { category: 'Sides', name: 'Escarole', description: 'Charred, with garlic and chili.', price: 11, tags: ['V', 'GF'] },
+  { category: 'Sides', name: 'Fennel and orange', description: 'Raw fennel, blood orange, black olives.', price: 12, tags: ['V', 'GF'] },
 
   // Desserts
-  { category: 'Desserts', name: 'Olive Oil Cake', description: 'Citrus glaze, crème fraîche, candied orange peel.', price: 14, tags: ['V'] },
-  { category: 'Desserts', name: 'Dark Chocolate Budino', description: 'Salted caramel, cocoa nib crumble, whipped mascarpone.', price: 13, tags: ['V', 'GF'] },
-  { category: 'Desserts', name: 'Burnt Honey Panna Cotta', description: 'Roasted figs, thyme, pistachio.', price: 13, tags: ['V', 'GF'] },
+  { category: 'Desserts', name: 'Cannoli', description: 'Two, filled when you order them with sheep\u2019s milk ricotta.', price: 12, tags: ['V'] },
+  { category: 'Desserts', name: 'Chocolate torta', description: 'Dark chocolate, a little sea salt, whipped cream.', price: 13, tags: ['V', 'GF'] },
+  { category: 'Desserts', name: 'Almond granita', description: 'With a warm brioche to dip, as they eat it for breakfast in Sicily.', price: 11, tags: ['V'] },
 
-  // Wine and Aperitifs
-  { category: 'Wine and Aperitifs', name: 'Vespera Spritz', description: 'Select aperitivo, Lambrusco, blood orange, soda.', price: 16, tags: [] },
-  { category: 'Wine and Aperitifs', name: 'Negroni Bianco', description: 'Gin, Cocchi Americano, Suze, grapefruit twist.', price: 17, tags: [] },
-  { category: 'Wine and Aperitifs', name: 'Etna Rosso, Sicily 2021', description: 'Nerello Mascalese: volcanic, red cherry, smoke. By the glass.', price: 19, tags: [] },
-  { category: 'Wine and Aperitifs', name: 'Assyrtiko, Santorini 2023', description: 'Saline, bright lemon, crushed stone. By the glass.', price: 18, tags: [] },
+  // Wine and aperitifs
+  { category: 'Wine and aperitifs', name: 'Aperitivo Vespera', description: 'Dry vermouth, Sicilian amaro and a lemon twist.', price: 15, tags: [] },
+  { category: 'Wine and aperitifs', name: 'Grillo, Marsala 2023', description: 'White, salty and fresh. By the glass.', price: 15, tags: [] },
+  { category: 'Wine and aperitifs', name: 'Frappato, Vittoria 2023', description: 'Light red, served a little cool. By the glass.', price: 16, tags: [] },
+  { category: 'Wine and aperitifs', name: 'Nerello Mascalese, Etna 2021', description: 'Red from the slopes of the volcano. By the glass.', price: 19, tags: [] },
+  { category: 'Wine and aperitifs', name: 'Marsala Vergine', description: 'Dry and served cool, before dinner or after it. By the glass.', price: 14, tags: [] },
 ];

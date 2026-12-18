@@ -1,0 +1,38 @@
+---
+import Photo from './Photo.astro';
+import { photos } from '../data/site.js';
+const tiles = [
+  { base: photos.fire, alt: 'Fire burning inside the wood oven' },
+  { base: photos.pastaHands, alt: 'A plate of handmade pasta being served at the table' },
+];
+---
+<section class="kitchen" id="kitchen" aria-labelledby="kitchen-title">
+  <div class="kitchen__text">
+    <h2 class="display h2" id="kitchen-title">Cooked <em>over an</em> oak fire</h2>
+    <p class="lede on-wine-soft">The oven burns oak and almond wood from open to close. Swordfish, sausages and the lamb for two all cook in front of it, and the pasta is rolled by hand every afternoon.</p>
+    <a class="btn btn--line" href="#menu">See the menu</a>
+  </div>
+  <div class="kitchen__tiles">
+    {tiles.map((t) => (
+      <div class="tile frame">
+        <Photo base={t.base} alt={t.alt} ratio={0.62} sizes="(min-width: 900px) 55vw, 100vw" widths={[600, 900, 1200, 1600]} />
+      </div>
+    ))}
+  </div>
+</section>
+
+<style>
+  .kitchen { display: grid; background: var(--wine-2); }
+  .kitchen__text { display: grid; align-content: center; gap: 24px; padding: clamp(64px, 10vh, 112px) var(--gutter); }
+  .kitchen__tiles { display: grid; }
+  .tile { position: relative; margin: 0; display: grid; grid-template-rows: minmax(240px, 1fr) auto; background: var(--wine); }
+  .tile :global(.photo) { grid-row: 1; height: 100%; min-height: 240px; }
+  .tile + .tile { border-top: 1px solid var(--rule-wine); }
+  @media (min-width: 900px) {
+    .kitchen { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); height: 100svh; min-height: 600px; max-height: 1000px; }
+    .kitchen__text { padding-left: max(var(--gutter), calc((100vw - var(--max)) / 2)); padding-right: 56px; }
+    .kitchen__tiles { grid-template-rows: minmax(0, 1fr) minmax(0, 1fr); min-height: 0; }
+    .tile { grid-template-rows: minmax(0, 1fr) auto; min-height: 0; }
+    .tile :global(.photo) { min-height: 0; }
+  }
+</style>

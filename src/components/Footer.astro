@@ -1,29 +1,20 @@
 ---
+import Mark from './Mark.astro';
+import { site } from '../data/site.js';
 ---
 <footer class="footer">
-  <div class="container">
-    <p class="footer__credit">
-      Photographs from <a href="https://unsplash.com" target="_blank" rel="noopener noreferrer">Unsplash</a>, used under the{' '}
-      <a href="https://unsplash.com/license" target="_blank" rel="noopener noreferrer">Unsplash License</a>. © 2026 Vespera NYC
-    </p>
+  <div class="container footer__inner">
+    <Mark size={34} />
+    <p class="display footer__name">Vespera</p>
+    <p>{site.street}, {site.district}</p>
+    <p><a class="link" href={site.phoneHref}>{site.phone}</a></p>
+    <p class="footer__credit">Photographs from <a class="link" href="https://unsplash.com" target="_blank" rel="noopener noreferrer">Unsplash</a>. © 2026 Vespera</p>
   </div>
 </footer>
-
 <style>
-  .footer {
-    padding-block: 1.75rem;
-    border-top: var(--line);
-    background: #0e0d0c;
-  }
-  .footer__credit {
-    margin: 0;
-    font-size: 0.75rem;
-    color: var(--text-faint);
-  }
-  .footer a {
-    color: var(--text-dim);
-    text-decoration: none;
-    text-underline-offset: 0.25em;
-  }
-  .footer a:hover { text-decoration: underline; text-decoration-thickness: 1px; }
+  .footer { padding-block: 72px 48px; background: var(--wine); }
+  .footer__inner { display: grid; justify-items: center; gap: 12px; text-align: center; color: var(--on-wine-soft); }
+  .footer__inner > :global(svg) { color: var(--cream); }
+  .footer__name { font-size: clamp(3rem, 2rem + 4vw, 5rem); color: var(--cream); line-height: 1; margin-bottom: 8px; }
+  .footer__credit { font-size: 0.875rem; margin-top: 16px; }
 </style>
