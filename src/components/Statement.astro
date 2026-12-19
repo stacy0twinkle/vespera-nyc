@@ -1,10 +1,10 @@
 ---
 import Photo from './Photo.astro';
-import { photos } from '../data/site.js';
+import { photos, site } from '../data/site.js';
 const facts = [
-  { figure: '48', text: 'seats in the candlelit dining room' },
+  { figure: '48', text: 'seats in the dining room' },
   { figure: '12', text: 'seats at the walnut bar' },
-  { figure: '10 pm', text: 'records go on, Fridays and Saturdays' },
+  { figure: '10 pm', text: 'records on, Friday and Saturday' },
 ];
 ---
 <section class="statement" id="room" aria-labelledby="room-title">
@@ -21,6 +21,7 @@ const facts = [
         </li>
       ))}
     </ul>
+    <p class="statement__note">Walk-ins are welcome at the bar. For the dining room, <a class="link" href={site.phoneHref}>call to book a table</a>.</p>
   </div>
 </section>
 
@@ -28,6 +29,13 @@ const facts = [
   .statement { position: relative; display: grid; min-height: 100svh; background: var(--wine); overflow: hidden; }
   .statement__media { position: absolute; inset: 0; }
   .statement__media :global(.photo) { opacity: 0.4; }
+  /* Darkens the middle of the photo, so no candle or flower glows behind the figures. */
+  .statement__media::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse 70% 55% at 50% 55%, color-mix(in srgb, var(--wine) 62%, transparent), transparent);
+  }
   .statement__content { position: relative; align-self: center; display: grid; gap: 48px; justify-items: center; text-align: center; padding-block: 96px; }
   .statement__title { font-size: clamp(2.25rem, 1.6rem + 2.4vw, 3.5rem); }
   .statement__facts {
@@ -39,9 +47,12 @@ const facts = [
     padding: 0;
     list-style: none;
   }
-  .statement__facts li { display: grid; gap: 8px; justify-items: center; }
-  .statement__figure { font-size: clamp(3.5rem, 2.5rem + 4vw, 6rem); line-height: 1; white-space: nowrap; }
-  .statement__text { max-width: 22ch; color: var(--on-wine-soft); font-size: 1.0625rem; }
+  .statement__facts li { display: grid; grid-template-rows: auto auto; gap: 12px; justify-items: center; align-content: start; }
+  /* A lower optical size keeps the thin strokes of the figures readable over the photo. */
+  .statement__figure { font-size: clamp(3.5rem, 2.5rem + 4vw, 6rem); line-height: 1; white-space: nowrap; font-weight: 500; font-variation-settings: 'opsz' 24; font-variant-numeric: lining-nums; }
+  .statement__text { color: var(--on-wine-soft); font-size: 1.0625rem; line-height: 1.4; }
+  .statement__note { max-width: 40ch; color: var(--on-wine-soft); font-size: 1.0625rem; }
+  .statement__note .link { color: inherit; }
   @media (min-width: 768px) {
     .statement__facts { grid-template-columns: repeat(3, minmax(0, 1fr)); }
     .statement__facts li + li { border-left: 1px solid var(--rule-wine); }

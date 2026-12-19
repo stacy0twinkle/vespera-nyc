@@ -33,7 +33,9 @@ const mapSrc = 'https://www.google.com/maps?q=' + encodeURIComponent(site.mapQue
 <style>
   .visit { position: relative; background: var(--wine); overflow: hidden; }
   .visit__media { position: absolute; inset: 0; }
-  .visit__media :global(.photo) { opacity: 0.55; }
+  .visit__media :global(.photo) { opacity: 0.3; }
+  /* Fades the photo into the footer, so no loose band shows under the map. */
+  .visit__media::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to bottom, transparent 55%, var(--wine)); }
   .visit__inner { position: relative; display: grid; gap: 16px; padding-block: clamp(72px, 12vh, 128px); }
   .visit__card { display: grid; gap: 24px; padding: clamp(28px, 4vw, 48px); align-content: start; }
   .visit__title { font-size: clamp(2.25rem, 1.6rem + 2.4vw, 3.5rem); color: var(--wine); }
@@ -45,7 +47,8 @@ const mapSrc = 'https://www.google.com/maps?q=' + encodeURIComponent(site.mapQue
   .visit__where { font-style: italic; }
   .visit__actions { display: flex; flex-wrap: wrap; gap: 12px; }
   .visit__map { position: relative; min-height: 320px; background: var(--wine-2); }
-  .visit__map iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+  /* Warms the grey Google map so it sits with the cream card instead of glowing white. */
+  .visit__map iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; filter: sepia(0.35) saturate(0.85) brightness(0.96); }
   @media (max-width: 767px) { .visit__actions .btn { flex: 1 1 100%; } }
   @media (min-width: 960px) {
     .visit__inner { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 0; min-height: 100svh; align-items: center; align-content: center; }

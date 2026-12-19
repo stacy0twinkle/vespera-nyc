@@ -4,7 +4,7 @@ import { photos } from '../data/site.js';
 ---
 <section class="hero" id="top" aria-labelledby="hero-title">
   <div class="hero__media" aria-hidden="true">
-    <Photo base={photos.room} alt="" ratio={0.66} sizes="100vw" widths={[800, 1200, 1800, 2400]} eager />
+    <Photo base={photos.candlePlates} alt="" ratio={0.66} sizes="100vw" widths={[800, 1200, 1800, 2400]} eager />
   </div>
   <div class="container hero__content">
     <h1 id="hero-title" class="hero__title">
@@ -25,7 +25,7 @@ import { photos } from '../data/site.js';
     overflow: hidden;
   }
   .hero__media { position: absolute; inset: 0; }
-  .hero__media :global(.photo) { opacity: 0.5; }
+  .hero__media :global(.photo) { opacity: 0.6; }
   .hero__content {
     position: relative;
     align-self: center;
